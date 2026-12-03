@@ -11,28 +11,18 @@ function convertToJson(res) {
 export default class ProductData {
   constructor(category) {
     this.category = category;
-    this.path = `../json/${category}.json`;
   }
 
   async getData(category = this.category) {
-    if (category === "hammocks") {
-      const response = await fetch(`${baseURL}products/search/${category}`);
-      const data = await convertToJson(response);
-      return data.Result;
+    const response = await fetch(`../json/${category}.json`);
+    if (!response.ok) {
+      throw new Error(`Request failed: ${response.status} ${response.statusText}`);
     }
 
-    const response = await fetch(`../json/${category}.json`);
-    const data = await convertToJson(response);
-    return Array.isArray(data) ? data : data.Result;
+    return response.json();
   }
 
   async findProductById(id) {
-    if (this.category === "hammocks") {
-      const response = await fetch(`${baseURL}product/${id}`);
-      const data = await convertToJson(response);
-      return data.Result;
-    }
-
     const products = await this.getData();
     const product = products.find(
       (item) => item.Id.toLowerCase() === id.toLowerCase(),
