@@ -57,8 +57,7 @@ function productDetailsTemplate(product) {
   document.querySelector("#productDesc").innerHTML =
     product.DescriptionHtmlSimple || "";
 
-  const addToCartButton = document.querySelector("#add-to-Cart");
-  addToCartButton.dataset.id = product.Id;
+  document.querySelector("#add-to-Cart").dataset.id = product.Id;
   document.title = `Sleep Outside | ${product.Name}`;
 }
 
