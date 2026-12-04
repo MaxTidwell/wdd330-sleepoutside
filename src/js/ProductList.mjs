@@ -35,7 +35,12 @@ export default class ProductList{
     async init() {
         const list = await this.dataSource.getData(this.category);
         this.renderList(list);
-        document.querySelector(".title").textContent = this.category;
+        const categoryTitle = this.category
+            .split("-")
+            .map((word) => word[0].toUpperCase() + word.slice(1))
+            .join(" ");
+
+        document.querySelector(".title").textContent = categoryTitle;
     }
 
     renderList(list) {

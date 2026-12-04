@@ -46,7 +46,7 @@ function productDetailsTemplate(product) {
 
   const productImage = document.querySelector("#productImage");
   productImage.src =
-    product.Images?.PrimaryExtraLarge ||
+    product.Images?.PrimaryLarge ||
     product.Images?.PrimaryMedium ||
     product.Image;
   productImage.alt = product.Name;

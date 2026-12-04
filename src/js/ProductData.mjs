@@ -1,37 +1,21 @@
-const baseURL = import.meta.env.VITE_SERVER_URL
+import { convertToJson } from "./ExternalServices.mjs";
 
-function convertToJson(res) {
-  if (res.ok) {
-    return res.json();
-  } else {
-    throw new Error(`Request failed: ${res.status} ${res.statusText}`);
-  }
-}
+const baseURL = import.meta.env.VITE_SERVER_URL;
 
 export default class ProductData {
-  constructor(category) {
-    this.category = category;
-  }
-
-  async getData(category = this.category) {
-    const response = await fetch(`../json/${category}.json`);
-    if (!response.ok) {
-      throw new Error(`Request failed: ${response.status} ${response.statusText}`);
-    }
-
-    return response.json();
+  async getData(category) {
+    const response = await fetch(
+      `${baseURL}products/search/${encodeURIComponent(category)}`,
+    );
+    const data = await convertToJson(response);
+    return data.Result;
   }
 
   async findProductById(id) {
-    const products = await this.getData();
-    const product = products.find(
-      (item) => item.Id.toLowerCase() === id.toLowerCase(),
+    const response = await fetch(
+      `${baseURL}product/${encodeURIComponent(id)}`,
     );
-
-    if (!product) {
-      throw new Error(`Product "${id}" was not found in ${this.category}.`);
-    }
-
-    return product;
+    const data = await convertToJson(response);
+    return data.Result;
   }
 }
