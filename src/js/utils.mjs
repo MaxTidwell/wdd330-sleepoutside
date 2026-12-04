@@ -47,8 +47,11 @@ export function renderWithTemplate(template, parentElement, data, callback) {
   }
 }
 
-async function loadTemplate(path) {
+export async function loadTemplate(path) {
   const res = await fetch(path);
+  if (!res.ok) {
+    throw new Error(`Unable to load template at ${path}: ${res.status}`);
+  }
   const template = await res.text();
   return template;
 }

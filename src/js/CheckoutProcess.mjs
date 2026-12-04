@@ -89,7 +89,7 @@ export class CheckoutProcess {
         try{
             await services.checkout(order);
             setLocalStorage(this.key, []);
-            window.location.assign("checkout/success.html");
+            window.location.assign("./success.html");
         } catch (error) {
             removeAllAlerts();
             const messages = error.message && typeof error.message === "object"
