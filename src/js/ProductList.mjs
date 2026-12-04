@@ -1,10 +1,10 @@
 import { renderListWithTemplate } from "./utils.mjs";
 
-function productCardTemplate(product) {
+function productCardTemplate(product, category) {
     return `
     <li class="product-card">
-      <a href="../product_pages/?product=${product.Id}">
-        <img src="${product.Images.PrimaryMedium}" alt="${product.Name}">
+      <a href="../product_pages/?product=${encodeURIComponent(product.Id)}&category=${encodeURIComponent(category)}">
+        <img src="${product.Images?.PrimaryMedium || product.Image}" alt="${product.Name}">
         <h3>${product.Brand.Name}</h3>
         <p>${product.NameWithoutBrand}</p>
         <p class="product-card__price">$${product.FinalPrice}</p>
@@ -28,8 +28,12 @@ export default class ProductList{
     }
 
     renderList(list) {
-        //const htmlStrings = list.map(productCardTemplate);
-        //this.listElement.insertAdjacentHTML("afterbegin", htmlStrings.join(""));
-        renderListWithTemplate(productCardTemplate, this.listElement, list);
+        renderListWithTemplate(
+          (product) => productCardTemplate(product, this.category),
+          this.listElement,
+          list,
+          "afterbegin",
+          true,
+        );
     }
 }

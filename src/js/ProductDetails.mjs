@@ -9,6 +9,10 @@ export default class ProductDetails {
   }
 
   async init() {
+    if (!this.productId) {
+      throw new Error("A product ID is required in the page URL.");
+    }
+
     this.product = await this.dataSource.findProductById(this.productId);
     this.renderProductDetails();
     document
@@ -36,19 +40,26 @@ export default class ProductDetails {
 }
 
 function productDetailsTemplate(product) {
-    document.querySelector("h2").textContent = product.Category.charAt(0).toUpperCase() + product.Category.slice(1);
-    document.querySelector("#productBrand").textContent = product.Brand.Name;
-    document.querySelector("#productName").textContent = product.NameWithoutBrand;
+  document.querySelector("h2").textContent = "Product Details";
+  document.querySelector("#productBrand").textContent = product.Brand.Name;
+  document.querySelector("#productName").textContent = product.NameWithoutBrand;
 
-    const productImage = document.querySelector("#productImage");
-    productImage.src = product.Images.PrimaryExtraLarge;
-    productImage.alt = product.NameWithoutBrand;
+  const productImage = document.querySelector("#productImage");
+  productImage.src =
+    product.Images?.PrimaryExtraLarge ||
+    product.Images?.PrimaryMedium ||
+    product.Image;
+  productImage.alt = product.Name;
 
-    document.querySelector("#productPrice").textContent = product.FinalPrice;
-    document.querySelector("#productColor").textContent = product.Colors[0].ColorName;
-    document.querySelector("#productDesc").innerHTML = product.DescriptionHtmlSimple;
+  document.querySelector("#productPrice").textContent =
+    `$${Number(product.FinalPrice).toFixed(2)}`;
+  document.querySelector("#productColor").textContent =
+    product.Colors?.[0]?.ColorName || "";
+  document.querySelector("#productDesc").innerHTML =
+    product.DescriptionHtmlSimple || "";
 
-    document.querySelector("#add-to-Cart").dataset.Id = product.Id;
+  document.querySelector("#add-to-Cart").dataset.id = product.Id;
+  document.title = `Sleep Outside | ${product.Name}`;
 }
 
 function animateCart() {
@@ -58,5 +69,4 @@ function animateCart() {
   void cartIcon.offsetWidth;
   cartIcon.classList.add("bounce");
 }
-
 
