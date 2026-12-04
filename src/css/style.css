@@ -133,6 +133,26 @@ button {
   width: 25px;
 }
 
+.cart-count {
+  position: absolute;
+  top: 0;
+  right: -0.5em;
+  min-width: 1.25em;
+  height: 1.25em;
+  padding: 0 0.25em;
+  border-radius: 50%;
+  background: var(--primary-color);
+  color: white;
+  font-size: 0.75rem;
+  line-height: 1.25em;
+  text-align: center;
+  z-index: 1;
+}
+
+.cart-count.hide {
+  display: none;
+}
+
 .cart:hover svg {
   fill: gray;
 }
