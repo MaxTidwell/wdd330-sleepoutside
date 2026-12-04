@@ -60,9 +60,27 @@ export async function loadHeaderFooter() {
   const headerTemplate = await loadTemplate("../partials/header.html");
   const headerElement = document.querySelector("#main-header");
   renderWithTemplate(headerTemplate, headerElement);
+  updateCartCount();
   const footerTemplate = await loadTemplate("../partials/footer.html");
   const footerElement = document.querySelector("#main-footer");
   renderWithTemplate(footerTemplate, footerElement);
+}
+
+export function updateCartCount(cartItems) {
+  const items = cartItems ?? getLocalStorage("so-cart") ?? [];
+  const count = items.reduce(
+    (total, item) => total + (item.quantity || 1),
+    0,
+  );
+  const countElement = document.querySelector(".cart-count");
+  if (countElement) {
+    countElement.textContent = count;
+    countElement.setAttribute(
+      "aria-label",
+      `${count} ${count === 1 ? "item" : "items"} in cart`,
+    );
+    countElement.classList.toggle("hide", count === 0);
+  }
 }
 
 // Week 4 error handling
