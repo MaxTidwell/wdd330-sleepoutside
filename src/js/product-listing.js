@@ -6,10 +6,7 @@ loadHeaderFooter();
 
 const category = getParam("category");
 const dataSource = new ProductData(category);
-const productList = new ProductList(
-    category,
-    dataSource,
-    document.querySelector(".product-list"),
-);
+const element = document.querySelector(".product-list");
+const productList = new ProductList(category, dataSource, element);
 
 productList.init();

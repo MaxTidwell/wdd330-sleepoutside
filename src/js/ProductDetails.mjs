@@ -31,6 +31,7 @@ export default class ProductDetails {
       cartItems.push(this.product);
     }
     setLocalStorage("so-cart", cartItems);
+    animateCart();
   }
 
   renderProductDetails() {
@@ -61,5 +62,11 @@ function productDetailsTemplate(product) {
   document.title = `Sleep Outside | ${product.Name}`;
 }
 
-
+function animateCart() {
+  const cartIcon = document.querySelector(".cart");
+  
+  cartIcon.classList.remove("bounce");
+  void cartIcon.offsetWidth;
+  cartIcon.classList.add("bounce");
+}
 
