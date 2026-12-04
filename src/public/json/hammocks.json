@@ -1,0 +1,44 @@
+[
+  {
+    "Id": "HAM001",
+    "NameWithoutBrand": "Trail Hammock",
+    "Name": "Trailside Trail Hammock",
+    "Image": "../images/hammocks/trailside-trail-hammock.jpg",
+    "SizesAvailable": {},
+    "Colors": [
+      {
+        "ColorCode": "01",
+        "ColorName": "Forest Green"
+      }
+    ],
+    "DescriptionHtmlSimple": "A lightweight hammock for relaxing at camp or in the backyard.",
+    "SuggestedRetailPrice": 59.99,
+    "Brand": {
+      "Id": "TS01",
+      "Name": "Trailside"
+    },
+    "ListPrice": 39.99,
+    "FinalPrice": 39.99
+  },
+  {
+    "Id": "HAM002",
+    "NameWithoutBrand": "Double Camping Hammock",
+    "Name": "Trailside Double Camping Hammock",
+    "Image": "../images/hammocks/trailside-double-camping-hammock.jpg",
+    "SizesAvailable": {},
+    "Colors": [
+      {
+        "ColorCode": "02",
+        "ColorName": "Ocean Blue"
+      }
+    ],
+    "DescriptionHtmlSimple": "A roomy double hammock designed for comfortable outdoor lounging.",
+    "SuggestedRetailPrice": 89.99,
+    "Brand": {
+      "Id": "TS01",
+      "Name": "Trailside"
+    },
+    "ListPrice": 69.99,
+    "FinalPrice": 69.99
+  }
+]
