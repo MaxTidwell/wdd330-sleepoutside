@@ -214,6 +214,15 @@ button {
   font-weight: 700;
 }
 
+.product-card__original-price {
+  color: var(--dark-grey);
+  font-size: var(--small-font);
+}
+
+.product-card__original-price del {
+  color: #666;
+}
+
 /*.product-card h2,*/
 .product-card h3,
 .product-card p {

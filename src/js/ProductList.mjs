@@ -17,7 +17,8 @@ function productCardTemplate(product, category) {
         <img src="${product.Images?.PrimaryMedium || product.Image}" alt="${product.Name}">
         <h3>${product.Brand.Name}</h3>
         <p>${product.NameWithoutBrand}</p>
-        <p class="product-card__price">$${product.FinalPrice}</p>
+        ${discountAmount !== null ? `<p class="product-card__original-price">Was <del>$${suggestedRetailPrice.toFixed(2)}</del></p>` : ""}
+        <p class="product-card__price">$${finalPrice.toFixed(2)}</p>
       </a>
     </li>
     `;
