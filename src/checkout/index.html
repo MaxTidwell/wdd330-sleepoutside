@@ -1,13 +1,14 @@
 <!doctype html>
 
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sleep Outside | Checkout</title>
-    <link rel="stylesheet" href="../css/style.css" />
-    <script src="../js/checkout.js" type="module"></script>
-  </head>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sleep Outside | Checkout</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <script src="../js/checkout.js" type="module"></script>
+</head>
 
   <body>
     <header class="divider" id="main-header"></header>
@@ -21,31 +22,93 @@
             <div class="checkout__name">
               <label for="fname">First Name</label>
               <input type="text" name="fname" id="fname" required />
+
               <label for="lname">Last Name</label>
               <input type="text" name="lname" id="lname" required />
             </div>
+
             <div class="checkout__address">
               <label for="street">Street Address</label>
-              <input type="text" name="street" id="street" autocomplete="street-address" required />
+              <input 
+                type="text" 
+                name="street" 
+                id="street" 
+                autocomplete="street-address" 
+                required 
+              />
+
               <label for="city">City</label>
-              <input type="text" name="city" id="city" autocomplete="address-level2" required />
+              <input 
+                type="text" 
+                name="city" 
+                id="city" 
+                autocomplete="address-level2" 
+                required 
+              />
+
               <label for="state">State</label>
-              <input type="text" name="state" id="state" autocomplete="address-level1" required />
+              <input 
+                type="text" 
+                name="state" 
+                id="state" 
+                autocomplete="address-level1" 
+                required 
+              />
+
               <label for="zip">Zip</label>
-              <input type="text" name="zip" id="zip" autocomplete="postal-code" required />
+              <input 
+                type="text" 
+                name="zip" 
+                id="zip" 
+                autocomplete="postal-code" 
+                pattern="[0-9]{5}(-[0-9]{4})?"
+                title="Enter a 5-digit ZIP code, or a ZIP+4 code." 
+                required 
+              />
             </div>
           </fieldset>
+
           <fieldset>
             <legend>Payment</legend>
             <div class="checkout__payment">
               <label for="cardNumber">Card Number</label>
-              <input type="text" name="cardNumber" id="cardNumber" inputmode="numeric" autocomplete="cc-number" required />
+              <input 
+                type="text" 
+                name="cardNumber" 
+                id="cardNumber" 
+                inputmode="numeric" 
+                autocomplete="cc-number"
+                pattern="(?:[0-9][ -]?){12,18}[0-9]" 
+                title="Enter a card number with 13 to 19 digits." 
+                required 
+              />
+
               <label for="exp">Expiration</label>
-              <input type="text" name="expiration" id="exp" autocomplete="cc-exp" required />
+              <input 
+                type="text" 
+                name="expiration" 
+                id="exp" 
+                autocomplete="cc-exp"
+                pattern="(0[1-9]|1[0-2])/(?:[0-9]{2}|[0-9]{4})" 
+                placeholder="MM/YY"
+                title="Enter the expiration date as MM/YY or MM/YYYY." 
+                required 
+              />
+
               <label for="cvv">CVV</label>
-              <input type="text" name="code" id="cvv" inputmode="numeric" autocomplete="cc-csc" required />
+              <input 
+                type="text" 
+                name="code" 
+                id="cvv" 
+                inputmode="numeric" 
+                autocomplete="cc-csc" 
+                pattern="[0-9]{3,4}"
+                title="Enter a 3- or 4-digit security code." 
+                required 
+              />
             </div>
           </fieldset>
+
           <fieldset class="checkout-summary">
             <legend>Order Summary</legend>
 
@@ -62,6 +125,7 @@
               <div id="orderTotal"></div>
             </div>
           </fieldset>
+
           <button type="submit" id="checkoutSubmit">Checkout</button>
         </form>
       </section>
