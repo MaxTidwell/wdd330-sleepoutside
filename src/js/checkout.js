@@ -1,5 +1,5 @@
 import { loadHeaderFooter } from "./utils.mjs";
-import { CheckoutProcess } from "./CheckoutProcess.mjs";
+import CheckoutProcess from "./CheckoutProcess.mjs";
 
 loadHeaderFooter();
 
@@ -14,13 +14,9 @@ document
 document.forms.checkout.addEventListener("submit", (event) => {
   event.preventDefault();
   if (event.currentTarget.checkValidity()) {
-    order.checkout();
+    order.calculateOrderTotal();
+    order.checkout(event.currentTarget);
   } else {
     event.currentTarget.reportValidity();
   }
-  //const myForm = document.forms[0];
-  //const chk_status = myForm.checkValidity();
-  //myForm.reportValidity();
-  //if(chk_status)
-  //order.checkout();
 });

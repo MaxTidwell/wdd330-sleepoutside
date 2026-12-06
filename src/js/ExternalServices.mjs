@@ -1,4 +1,4 @@
-const baseURL = import.meta.env.VITE_SERVER_URL
+const baseURL = import.meta.env.VITE_SERVER_URL;
 
 export async function convertToJson(res) {
   const jsonResponse = await res.json()
@@ -13,24 +13,29 @@ export async function convertToJson(res) {
 
 export default class ExternalServices {
   async getData(category) {
-    const response = await fetch(`${baseURL}products/search/${category}`);
+    const response = await fetch(
+      `${baseURL}products/search/${encodeURIComponent(category)}`,
+    );
     const data = await convertToJson(response);
     return data.Result;
   }
 
   async findProductById(id) {
-    const response = await fetch(`${baseURL}product/${id}`);
+    const response = await fetch(
+      `${baseURL}product/${encodeURIComponent(id)}`,
+    );
     const data = await convertToJson(response);
     return data.Result;
   }
 
   async checkout(payload) {
-    return fetch(`${baseURL}checkout/`, {
+    const response = await fetch(`${baseURL}checkout`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
       body: JSON.stringify(payload),
-    }).then(convertToJson);
+    });
+    return convertToJson(response);
   }
 }

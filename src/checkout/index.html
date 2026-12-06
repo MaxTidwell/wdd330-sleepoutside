@@ -25,25 +25,25 @@
               <input type="text" name="lname" id="lname" required />
             </div>
             <div class="checkout__address">
-              <label for="address">Address</label>
-              <input type="text" name="address" id="address" required />
+              <label for="street">Street Address</label>
+              <input type="text" name="street" id="street" autocomplete="street-address" required />
               <label for="city">City</label>
-              <input type="text" name="city" id="city" required />
+              <input type="text" name="city" id="city" autocomplete="address-level2" required />
               <label for="state">State</label>
-              <input type="text" name="state" id="state" required />
+              <input type="text" name="state" id="state" autocomplete="address-level1" required />
               <label for="zip">Zip</label>
-              <input type="text" name="zip" id="zip" required />
+              <input type="text" name="zip" id="zip" autocomplete="postal-code" required />
             </div>
           </fieldset>
           <fieldset>
             <legend>Payment</legend>
             <div class="checkout__payment">
               <label for="cardNumber">Card Number</label>
-              <input type="text" name="cardNumber" id="cardNumber" required />
+              <input type="text" name="cardNumber" id="cardNumber" inputmode="numeric" autocomplete="cc-number" required />
               <label for="exp">Expiration</label>
-              <input type="text" name="exp" id="exp" required />
+              <input type="text" name="expiration" id="exp" autocomplete="cc-exp" required />
               <label for="cvv">CVV</label>
-              <input type="text" name="cvv" id="cvv" required />
+              <input type="text" name="code" id="cvv" inputmode="numeric" autocomplete="cc-csc" required />
             </div>
           </fieldset>
           <fieldset class="checkout-summary">

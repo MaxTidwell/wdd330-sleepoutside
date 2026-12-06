@@ -1,4 +1,9 @@
-import { getLocalStorage, setLocalStorage, alertMessage, removeAllAlerts } from "./utils.mjs";
+import {
+    alertMessage,
+    getLocalStorage,
+    removeAllAlerts,
+    setLocalStorage,
+} from "./utils.mjs";
 import ExternalServices from "./ExternalServices.mjs";
 
 const services = new ExternalServices();
@@ -13,19 +18,15 @@ function formDataToJSON(formElement) {
 }
 
 function packageItems(items) {
-    const simplifiedItems = items.map((item) => {
-        console.log(item);
-        return {
-            id: item.Id,
-            price: item.FinalPrice,
-            name: item.Name,
-            quantity: item.quantity || 1,
-        };
-    });
-    return simplifiedItems;
+    return items.map((item) => ({
+        id: item.Id,
+        name: item.Name,
+        price: Number(item.FinalPrice),
+        quantity: item.quantity || 1,
+    }));
 }
 
-export class CheckoutProcess {
+export default class CheckoutProcess {
     constructor(key, outputSelector) {
         this.key = key;
         this.outputSelector = outputSelector;
@@ -38,11 +39,11 @@ export class CheckoutProcess {
 
     init() {
         const storedItems = getLocalStorage(this.key);
-        this.list = Array.isArray(storedItems) ? storedItems : [storedItems];
-        this.calculateItemSummary();
+        this.list = Array.isArray(storedItems) ? storedItems : [];
+        this.calculateItemSubTotal();
     }
 
-    calculateItemSummary() {
+    calculateItemSubTotal() {
         const summaryElement = document.querySelector(
             this.outputSelector + " #cartTotal"
         );
@@ -50,18 +51,31 @@ export class CheckoutProcess {
             this.outputSelector + " #num-items"
         );
         // changing to account for multiple quantities
-        const totalItems = this.list.reduce((sum, item) => sum + (item.quantity || 1), 0);
+        const totalItems = this.list.reduce(
+            (sum, item) => sum + (item.quantity || 1),
+            0,
+        );
         itemNumElement.innerText = totalItems;
 
-        //const amounts = this.list.map((item) => item.FinalPrice);
-        this.itemTotal = this.list.reduce((sum, item) => sum + (item.FinalPrice * (item.quantity || 1)), 0);
-        summaryElement.innerText = `$${this.itemTotal}`;
+        const itemTotalCents = this.list.reduce(
+            (sum, item) =>
+                sum +
+                Math.round(Number(item.FinalPrice) * 100) *
+                    (item.quantity || 1),
+            0,
+        );
+        this.itemTotal = itemTotalCents / 100;
+        summaryElement.innerText = `$${this.itemTotal.toFixed(2)}`;
     }
 
     calculateOrderTotal() {
-        this.tax = (this.itemTotal * .06);
-        this.shipping = 10 + (this.list.length - 1) * 2;
-        this.orderTotal = (parseFloat(this.itemTotal) + parseFloat(this.tax) + parseFloat(this.shipping));
+        const totalItems = this.list.reduce(
+            (sum, item) => sum + (item.quantity || 1),
+            0,
+        );
+        this.tax = Math.round(this.itemTotal * 0.06 * 100) / 100;
+        this.shipping = totalItems ? 10 + (totalItems - 1) * 2 : 0;
+        this.orderTotal = this.itemTotal + this.tax + this.shipping;
 
         this.displayOrderTotals();
     }
@@ -76,13 +90,12 @@ export class CheckoutProcess {
         orderTotal.innerText = `$${this.orderTotal.toFixed(2)}`;
     }
 
-    async checkout() {
-        const formElement = document.forms.checkout;
+    async checkout(formElement) {
         const order = formDataToJSON(formElement);
 
         order.orderDate = new Date().toISOString();
-        order.orderTotal = this.orderTotal;
-        order.tax = this.tax;
+        order.orderTotal = this.orderTotal.toFixed(2);
+        order.tax = this.tax.toFixed(2);
         order.shipping = this.shipping;
         order.items = packageItems(this.list);
         
@@ -95,7 +108,7 @@ export class CheckoutProcess {
             const messages = error.message && typeof error.message === "object"
                 ? Object.values(error.message)
                 :[error.message || "Unable to place order."];
-            messages.forEach((message) => alertMessage(message));
+            messages.forEach((message) => alertMessage(String(message)));
         }
     }
 }
