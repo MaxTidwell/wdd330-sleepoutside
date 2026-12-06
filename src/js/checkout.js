@@ -5,6 +5,7 @@ loadHeaderFooter();
 
 const order = new CheckoutProcess("so-cart", ".checkout-summary");
 order.init();
+order.calculateOrderTotal();
 
 document
   .querySelector("#zip")
