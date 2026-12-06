@@ -105,10 +105,16 @@ export default class CheckoutProcess {
             window.location.assign("./success.html");
         } catch (error) {
             removeAllAlerts();
-            const messages = error.message && typeof error.message === "object"
-                ? Object.values(error.message)
-                :[error.message || "Unable to place order."];
-            messages.forEach((message) => alertMessage(String(message)));
+
+            const details = error?.message;
+            const message =
+                typeof details === "string"
+                    ? details
+                    : details
+                        ? JSON.stringify(details)
+                        : "Unable to place order.";
+
+            alertMessage(message);
         }
     }
 }

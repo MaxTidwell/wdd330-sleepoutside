@@ -1,4 +1,5 @@
 import {
+  alertMessage,
   getLocalStorage,
   setLocalStorage,
   updateCartCount,
@@ -37,6 +38,7 @@ export default class ProductDetails {
     setLocalStorage("so-cart", cartItems);
     updateCartCount(cartItems);
     animateCart();
+    alertMessage(`${this.product.Name} added to your cart.`, false);
   }
 
   renderProductDetails() {
