@@ -60,6 +60,26 @@ function productDetailsTemplate(product) {
 
   document.querySelector("#productPrice").textContent =
     `$${Number(product.FinalPrice).toFixed(2)}`;
+  const suggestedRetailPrice = Number(product.SuggestedRetailPrice);
+  const finalPrice = Number(product.FinalPrice);
+  const discountAmount =
+    Number.isFinite(suggestedRetailPrice) &&
+    Number.isFinite(finalPrice) &&
+    suggestedRetailPrice > finalPrice
+      ? suggestedRetailPrice - finalPrice
+      : null;
+  const discountElement = document.querySelector("#productDiscount");
+  const originalPriceElement = document.querySelector("#productOriginalPrice");
+  discountElement.classList.toggle("hide", discountAmount === null);
+  originalPriceElement.classList.toggle("hide", discountAmount === null);
+  if (discountAmount !== null) {
+    discountElement.textContent = `Save $${discountAmount.toFixed(2)}`;
+    originalPriceElement.innerHTML =
+      `Was <del>$${suggestedRetailPrice.toFixed(2)}</del>`;
+  } else {
+    discountElement.textContent = "";
+    originalPriceElement.textContent = "";
+  }
   document.querySelector("#productColor").textContent =
     product.Colors?.[0]?.ColorName || "";
   document.querySelector("#productDesc").innerHTML =
